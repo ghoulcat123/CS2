@@ -1,0 +1,10 @@
+[mcp_servers.cito]
+command = "C:\\Users\\jose3\\Documents\\Codex\\CS2-PrizePicks-Bot\\.venv\\Scripts\\python.exe"
+args = ["C:\\Users\\jose3\\Documents\\Codex\\CS2-PrizePicks-Bot\\scripts\\run_cito_mcp.py", "--node", "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.EXE"]
+cwd = "C:\\Users\\jose3\\Documents\\Codex\\CS2-PrizePicks-Bot"
+enabled = true
+enabled_tools = ["list_capabilities"]
+default_tools_approval_mode = "prompt"
+startup_timeout_sec = 30
+tool_timeout_sec = 45
+# Data tools require the separately approved account pilot and permission review.

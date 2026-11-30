@@ -1,0 +1,22 @@
+.venv/
+.tools/
+work/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+datasets/
+artifacts/
+experiments/
+database/data/
+database/logs/
+.secrets/
+*.log
+# Personal provider bootstrap may contain single-use credentials.
+/cito-setup.mjs

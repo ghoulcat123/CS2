@@ -1,5 +1,7 @@
-# CS2 + Table Tennis project recovery
+# Private CS2 + Table Tennis recovery backup
 
-Backup preparation is in progress. Do not reset the original PC until upload and integrity verification are complete.
+Source snapshot uploaded from local checkpoint `e6e5227` (2026-11-30). The checkpoint includes the original backend, all plans and tests, unfinished Cito work, and recovery instructions. The latest backend regression run passed 134 tests. No authenticated Cito access or training readiness is claimed.
 
-Source code and Git history will be preserved here. Credentials, the stopped database, and private datasets will only be uploaded inside a password-encrypted archive. Keep its password outside this repository and outside the PC being reset.
+Encrypted private archive and full local Git-history bundle upload/verification are still pending. Do not reset the PC based on this intermediate status.
+
+Read `docs/reset-recovery.md`. Never commit plaintext .env, credentials, database files, or decrypted recovery archives.

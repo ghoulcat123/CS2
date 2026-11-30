@@ -1,0 +1,170 @@
+{
+  "$defs": {
+    "PermissionRecord": {
+      "additionalProperties": false,
+      "description": "Owner-reviewed evidence, not a license inferred from public visibility.",
+      "properties": {
+        "permission_id": {
+          "minLength": 1,
+          "title": "Permission Id",
+          "type": "string"
+        },
+        "provider": {
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "evidence_reference": {
+          "minLength": 1,
+          "title": "Evidence Reference",
+          "type": "string"
+        },
+        "evidence_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Evidence Sha256",
+          "type": "string"
+        },
+        "reviewed_by": {
+          "minLength": 1,
+          "title": "Reviewed By",
+          "type": "string"
+        },
+        "reviewed_at": {
+          "format": "date-time",
+          "title": "Reviewed At",
+          "type": "string"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expires At"
+        },
+        "allowed_uses": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Uses",
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "permission_id",
+        "provider",
+        "evidence_reference",
+        "evidence_sha256",
+        "reviewed_by",
+        "reviewed_at",
+        "allowed_uses"
+      ],
+      "title": "PermissionRecord",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "source_event_id": {
+          "minLength": 1,
+          "title": "Source Event Id",
+          "type": "string"
+        },
+        "source_reference": {
+          "minLength": 1,
+          "title": "Source Reference",
+          "type": "string"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "available_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Available At"
+        },
+        "retrieved_at": {
+          "format": "date-time",
+          "title": "Retrieved At",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "source_event_id",
+        "source_reference",
+        "occurred_at",
+        "retrieved_at",
+        "sha256"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Sport": {
+      "enum": [
+        "cs2",
+        "table_tennis"
+      ],
+      "title": "Sport",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "sport": {
+      "$ref": "#/$defs/Sport",
+      "default": "cs2"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "permission": {
+      "$ref": "#/$defs/PermissionRecord"
+    },
+    "map_name": {
+      "pattern": "^de_[a-z0-9_]+$",
+      "title": "Map Name",
+      "type": "string"
+    },
+    "map_index": {
+      "maximum": 9,
+      "minimum": 1,
+      "title": "Map Index",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "provenance",
+    "permission",
+    "map_name",
+    "map_index"
+  ],
+  "title": "DemoManifest",
+  "type": "object"
+}
